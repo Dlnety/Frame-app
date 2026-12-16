@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kadr.Core/Kadr.Core.csproj" />
+    <Project Path="src/Kadr.Desktop/Kadr.Desktop.csproj" />
+    <Project Path="src/Kadr.Portable/Kadr.Portable.csproj" />
+    <Project Path="src/Kadr.Cli/Kadr.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kadr.Tests/Kadr.Tests.csproj" />
+    <Project Path="tests/Kadr.Portable.Tests/Kadr.Portable.Tests.csproj" />
+  </Folder>
+</Solution>

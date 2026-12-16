@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>app.kadr.scanstudio</ApplicationId>
+    <ApplicationTitle>Кадр</ApplicationTitle>
+    <ApplicationVersion>15</ApplicationVersion>
+    <ApplicationDisplayVersion>1.2.3</ApplicationDisplayVersion>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <AppIcon>AppIcon</AppIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kadr.Portable/Kadr.Portable.csproj" />
+    <PackageReference Include="Avalonia.iOS" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <AvaloniaXaml Include="../Kadr.Android/MobileApp.axaml" Link="MobileApp.axaml" />
+    <Compile Include="../Kadr.Android/MobileApp.axaml.cs" Link="MobileApp.axaml.cs" />
+    <Compile Include="../Kadr.Desktop/PreviewSurface.cs" Link="PreviewSurface.cs" />
+    <AvaloniaXaml Include="../Kadr.Desktop/ScanWorkspace.axaml" Link="ScanWorkspace.axaml" />
+    <Compile Include="../Kadr.Desktop/ScanWorkspace.axaml.cs" Link="ScanWorkspace.axaml.cs" />
+  </ItemGroup>
+</Project>

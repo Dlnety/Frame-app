@@ -1,0 +1,18 @@
+bin/
+obj/
+.vs/
+.vscode/*.local.json
+TestResults/
+artifacts/
+.ipynb_checkpoints/
+*.user
+*.suo
+.DS_Store
+
+# Мобильные сборки и ключи подписи
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.p12

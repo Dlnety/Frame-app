@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../Kadr.Core/*.cs" Exclude="../Kadr.Core/ScanCodec.cs" Link="Core/%(Filename)%(Extension)" />
+    <PackageReference Include="Sdcb.SimdCodecs" Version="2.1.0" />
+  </ItemGroup>
+</Project>

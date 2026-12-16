@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Кадр · Avalonia",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Собрать Кадр",
+      "program": "${workspaceFolder}/src/Kadr.Desktop/bin/Debug/net10.0/Kadr.dll",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Кадр · CLI: анализ примера",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Собрать Кадр",
+      "program": "${workspaceFolder}/src/Kadr.Cli/bin/Debug/net10.0/kadr-cli.dll",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "src/Kadr.Desktop/Assets/botanical-scan.png",
+        "--inspect"
+      ],
+      "console": "integratedTerminal"
+    }
+  ]
+}

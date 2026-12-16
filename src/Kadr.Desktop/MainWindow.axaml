@@ -1,0 +1,5 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Kadr" x:Class="Kadr.MainWindow" Width="1190" Height="785" MinWidth="360" MinHeight="460"
+        Title="Кадр" Icon="avares://Kadr/Assets/Kadr.ico" Background="White" WindowStartupLocation="CenterScreen">
+  <local:ScanWorkspace x:Name="Workspace" />
+</Window>

@@ -1,0 +1,200 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Kadr" x:Class="Kadr.ScanWorkspace" TopLevel.AutoSafeAreaPadding="True"
+             Background="White" Foreground="Black"
+             FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter, Segoe UI, sans-serif">
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#32127A" />
+    <SolidColorBrush x:Key="Line" Color="#C5C5E3" />
+    <StreamGeometry x:Key="Logo">M8,3 L3,3 3,8 M16,3 L21,3 21,8 M21,16 L21,21 16,21 M3,16 L3,21 8,21</StreamGeometry>
+    <StreamGeometry x:Key="Add">M12,5 V19 M5,12 H19</StreamGeometry>
+    <StreamGeometry x:Key="Copy">M8,8 H20 V21 H8 Z M16,4 H4 V17</StreamGeometry>
+    <StreamGeometry x:Key="RotateLeft">M3,4 V10 H9 M3,10 A9,9 0 1 1 5,18</StreamGeometry>
+    <StreamGeometry x:Key="RotateRight">M21,4 V10 H15 M21,10 A9,9 0 1 0 19,18</StreamGeometry>
+    <ControlTheme x:Key="PillButton" TargetType="Button">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="22" />
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Chrome" Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Chrome"><Setter Property="Opacity" Value="0.84" /></Style>
+      <Style Selector="^:pressed /template/ Border#Chrome"><Setter Property="Opacity" Value="0.68" /></Style>
+      <Style Selector="^:disabled /template/ Border#Chrome"><Setter Property="Opacity" Value="0.44" /></Style>
+      <Style Selector="^:focus-visible /template/ Border#Chrome">
+        <Setter Property="BorderBrush" Value="Black" /><Setter Property="BorderThickness" Value="2" />
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Button"><Setter Property="Theme" Value="{StaticResource PillButton}" /></Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource Accent}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.icon">
+      <Setter Property="Width" Value="44" /><Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.zoom">
+      <Setter Property="MinWidth" Value="36" /><Setter Property="MinHeight" Value="36" />
+      <Setter Property="CornerRadius" Value="18" /><Setter Property="Padding" Value="7,0" />
+      <Setter Property="Foreground" Value="{StaticResource Accent}" />
+    </Style>
+    <Style Selector="ComboBox, TextBox, NumericUpDown">
+      <Setter Property="MinHeight" Value="44" /><Setter Property="CornerRadius" Value="22" />
+      <Setter Property="Background" Value="White" /><Setter Property="Foreground" Value="Black" />
+      <Setter Property="BorderThickness" Value="1" /><Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Path.icon">
+      <Setter Property="Stroke" Value="{StaticResource Accent}" /><Setter Property="StrokeThickness" Value="1.7" />
+      <Setter Property="StrokeJoin" Value="Round" /><Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="Width" Value="18" /><Setter Property="Height" Value="18" />
+      <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+  </UserControl.Styles>
+
+    <Grid x:Name="Page" MaxWidth="1480" Margin="36,24" RowDefinitions="Auto,*" RowSpacing="18">
+      <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <Border Width="38" Height="38" CornerRadius="13" Background="{StaticResource Accent}">
+          <Path Classes="icon" Data="{StaticResource Logo}" Stroke="White"
+                VerticalAlignment="Center" HorizontalAlignment="Center" />
+        </Border>
+        <TextBlock Text="Кадр" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <Grid x:Name="Boards" Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,Auto" ColumnSpacing="20" RowSpacing="10">
+          <Border x:Name="SourceBoard" CornerRadius="26" ClipToBounds="True"
+                  Background="#C5C5E3" DragDrop.AllowDrop="True">
+            <Grid>
+              <local:PreviewSurface x:Name="OriginalPreview" />
+              <Button x:Name="OpenTarget" Background="Transparent" BorderBrush="Transparent" CornerRadius="25"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="OpenClicked"
+                      AutomationProperties.Name="Добавить файл">
+                <StackPanel Spacing="12" HorizontalAlignment="Center">
+                  <Border Background="{StaticResource Accent}" Width="48" Height="48" CornerRadius="24"
+                          HorizontalAlignment="Center">
+                    <Path Classes="icon" Data="{StaticResource Add}" Stroke="White"
+                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                  <TextBlock x:Name="OpenPrompt" Text="Перетащите сюда файл JPEG, TIFF, PNG"
+                             TextWrapping="Wrap" TextAlignment="Center" FontWeight="SemiBold" FontSize="14" />
+                </StackPanel>
+              </Button>
+              <Button x:Name="ReplaceTarget" Classes="icon primary" IsVisible="False"
+                      HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Click="OpenClicked"
+                      ToolTip.Tip="Открыть другой файл" AutomationProperties.Name="Открыть другой файл">
+                <Path Classes="icon" Data="{StaticResource Add}" Stroke="White" />
+              </Button>
+              <Button x:Name="PhoneFilesButton" Content="Файлы" Click="OpenFilesClicked" IsVisible="False"
+                      HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="12"
+                      AutomationProperties.Name="Добавить из приложения «Файлы»" />
+              <StackPanel x:Name="SourceZoom" IsVisible="False" Orientation="Horizontal" Spacing="4"
+                          HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8">
+                <Button x:Name="SourceZoomOut" Classes="zoom" Content="−" ToolTip.Tip="Уменьшить исходник" AutomationProperties.Name="Уменьшить исходник" />
+                <Button x:Name="SourceZoomReset" Classes="zoom" MinWidth="48" ToolTip.Tip="Исходник целиком" AutomationProperties.Name="Исходник целиком" />
+                <Button x:Name="SourceZoomIn" Classes="zoom" Content="+" ToolTip.Tip="Приблизить исходник" AutomationProperties.Name="Приблизить исходник" />
+              </StackPanel>
+            </Grid>
+          </Border>
+
+        <StackPanel x:Name="SourceDetails" Grid.Row="1" Spacing="4">
+          <Grid x:Name="SourceFooter" IsVisible="False" ColumnDefinitions="*,Auto" ColumnSpacing="8" MinHeight="44">
+            <TextBlock x:Name="SourceName" TextTrimming="CharacterEllipsis" FontWeight="Medium"
+                       VerticalAlignment="Center" Margin="4,0,0,0" />
+            <ComboBox Grid.Column="1" x:Name="ObjectPicker" IsVisible="False" HorizontalAlignment="Right"
+                      SelectionChanged="ObjectChanged" AutomationProperties.Name="Выбранный объект" />
+          </Grid>
+          <TextBlock x:Name="OpenStatus" IsVisible="False" TextWrapping="Wrap" FontSize="12"
+                     Margin="4,0" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+
+          <Border x:Name="ResultBoard" Grid.Column="1" CornerRadius="26" ClipToBounds="True" Background="#B2AAE3">
+            <Grid>
+              <local:PreviewSurface x:Name="ResultPreview" Variant="Result" />
+              <Button x:Name="RotateHandle" Classes="icon" IsVisible="False"
+                      HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Click="RotateRightClicked"
+                      PointerCaptureLost="RotationCaptureLost"
+                      AutomationProperties.Name="Повернуть результат вправо на 90 градусов"
+                      ToolTip.Tip="Нажмите для поворота на 90° или потяните для наклона">
+                <Path Classes="icon" Data="{StaticResource RotateRight}"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Button>
+              <StackPanel x:Name="ResultZoom" IsVisible="False" Orientation="Horizontal" Spacing="4"
+                          HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8">
+                <Button x:Name="ResultZoomOut" Classes="zoom" Content="−" ToolTip.Tip="Уменьшить результат" AutomationProperties.Name="Уменьшить результат" />
+                <Button x:Name="ResultZoomReset" Classes="zoom" MinWidth="48" ToolTip.Tip="Результат целиком" AutomationProperties.Name="Результат целиком" />
+                <Button x:Name="ResultZoomIn" Classes="zoom" Content="+" ToolTip.Tip="Приблизить результат" AutomationProperties.Name="Приблизить результат" />
+              </StackPanel>
+            </Grid>
+          </Border>
+
+        <StackPanel x:Name="ResultDetails" Grid.Row="1" Grid.Column="1" Spacing="8" MinWidth="0">
+          <Border x:Name="GestureHint" IsVisible="False" Background="{StaticResource Accent}"
+                  CornerRadius="16" Padding="12,7" HorizontalAlignment="Left">
+            <TextBlock x:Name="GestureText" Foreground="White" FontSize="12"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+          </Border>
+
+          <Grid x:Name="OutputRow" ColumnDefinitions="*,77,Auto,44" ColumnSpacing="6" IsVisible="False">
+            <TextBox x:Name="OutputName" PlaceholderText="Имя файла" MaxLength="200" Padding="11,0"
+                     VerticalContentAlignment="Center" AutomationProperties.Name="Имя выходного файла" />
+            <ComboBox Grid.Column="1" x:Name="FormatPicker" HorizontalAlignment="Stretch"
+                      AutomationProperties.Name="Формат выходного файла" />
+            <Button Grid.Column="2" x:Name="ExportButton" Classes="primary" Content="Экспорт"
+                    Click="ExportClicked" ToolTip.Tip="Экспортировать результат" />
+            <Button Grid.Column="3" x:Name="CopyButton" Classes="icon" Click="CopyClicked"
+                    ToolTip.Tip="Скопировать изображение" AutomationProperties.Name="Скопировать изображение">
+              <Path Classes="icon" Data="{StaticResource Copy}" />
+            </Button>
+          </Grid>
+
+          <Grid x:Name="Adjustments" IsVisible="False" ColumnDefinitions="44,44,*,65" ColumnSpacing="6">
+            <Button x:Name="RotateLeftButton" Classes="icon" Click="RotateLeftClicked"
+                    ToolTip.Tip="Повернуть влево на 90°" AutomationProperties.Name="Повернуть влево на 90 градусов">
+              <Path Classes="icon" Data="{StaticResource RotateLeft}" />
+            </Button>
+            <Button Grid.Column="1" x:Name="RotateRightButton" Classes="icon" Click="RotateRightClicked"
+                    ToolTip.Tip="Повернуть вправо на 90°" AutomationProperties.Name="Повернуть вправо на 90 градусов">
+              <Path Classes="icon" Data="{StaticResource RotateRight}" />
+            </Button>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="2,0" Spacing="2">
+              <TextBlock Text="Обрезка с каждой стороны, px" TextWrapping="Wrap" FontSize="12" />
+              <TextBlock Text="Минус добавляет поля" TextWrapping="Wrap" FontSize="10" Foreground="Black" Opacity="0.58" />
+            </StackPanel>
+            <NumericUpDown Grid.Column="3" x:Name="CropValue" Value="0" Minimum="-100000" Maximum="100000"
+                           Increment="1" FormatString="0" ParsingNumberStyle="Integer" ShowButtonSpinner="False"
+                           ValueChanged="CropChanged" AutomationProperties.Name="Обрезка в пикселях" />
+          </Grid>
+
+          <Grid x:Name="TiltControls" ColumnDefinitions="Auto,*,48" ColumnSpacing="8" IsVisible="False">
+            <TextBlock Text="Наклон" FontSize="12" VerticalAlignment="Center" />
+            <Slider Grid.Column="1" x:Name="TiltSlider" Minimum="-180" Maximum="180" Value="0" SmallChange="0.5"
+                    TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="TiltChanged"
+                    AutomationProperties.Name="Наклон готового кадра в градусах" />
+            <Button Grid.Column="2" Padding="4,0" Click="ResetTilt" ToolTip.Tip="Сбросить наклон">
+              <TextBlock x:Name="TiltValue" Text="0°" FontSize="12" />
+            </Button>
+          </Grid>
+
+          <TextBlock x:Name="ResultStatus" IsVisible="False" TextWrapping="Wrap" FontSize="12"
+                     Margin="4,0" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+</UserControl>

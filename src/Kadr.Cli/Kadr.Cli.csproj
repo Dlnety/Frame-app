@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>kadr-cli</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'osx-x64'">
+    <DefineConstants>$(DefineConstants);PORTABLE_CODEC</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kadr.Core/Kadr.Core.csproj" Condition="'$(RuntimeIdentifier)' != 'osx-x64'" />
+    <ProjectReference Include="../Kadr.Portable/Kadr.Portable.csproj" Condition="'$(RuntimeIdentifier)' == 'osx-x64'" />
+  </ItemGroup>
+</Project>

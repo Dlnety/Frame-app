@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Kadr.HelpWindow" Title="Справка · Кадр"
+        Width="580" Height="460" MinWidth="420" MinHeight="360" WindowStartupLocation="CenterOwner"
+        Background="White" Foreground="Black" FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter, Segoe UI, sans-serif">
+  <Grid RowDefinitions="*,Auto" Margin="26">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="13" Margin="0,0,9,0">
+        <TextBlock Text="Справка" FontSize="26" FontWeight="SemiBold" />
+        <TextBlock TextWrapping="Wrap" Text="Нажмите на левую доску или перетащите на неё файл. Если найдено несколько объектов, выберите нужный щелчком по контуру или в списке под изображением." />
+        <TextBlock TextWrapping="Wrap" Text="На обеих панелях работают колесо мыши и кнопки + и −. Перетаскивайте увеличенное фото, чтобы увидеть края. Нажмите на процент, чтобы показать фото целиком." />
+        <TextBlock TextWrapping="Wrap" Text="Двойной щелчок по результату для круглого объекта убирает или возвращает фон. Нажмите на стрелку в углу результата для поворота на 90° или потяните её для точного наклона. Отрицательное значение обрезки добавляет поля." />
+        <TextBlock TextWrapping="Wrap" Text="При экспорте по умолчанию сохраняется формат исходника. Можно выбрать JPEG, PNG, TIFF, BMP, WebP или GIF. Для прозрачности используйте PNG или TIFF. Значок рядом с экспортом копирует изображение." />
+        <Grid ColumnDefinitions="135,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+          <TextBlock Text="Ctrl / ⌘ + O" /><TextBlock Grid.Column="1" Text="Открыть файл" />
+          <TextBlock Grid.Row="1" Text="Ctrl / ⌘ + E" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Экспортировать" />
+          <TextBlock Grid.Row="2" Text="Ctrl / ⌘ + C" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Копировать изображение" />
+        </Grid>
+        <Border Background="#C5C5E3" CornerRadius="16" Padding="12">
+          <SelectableTextBlock FontFamily="Consolas, Menlo, monospace" FontSize="12" TextWrapping="Wrap"
+              Text="Kadr --open скан.tif&#x0a;kadr-cli --help&#x0a;kadr-cli скан.tif -o результат.png --align-text --tilt -3.5" />
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Button Grid.Row="1" HorizontalAlignment="Right" Margin="0,12,0,0"
+            Background="#32127A" Foreground="White" CornerRadius="20" Padding="18,9"
+            Content="Закрыть" Click="CloseClicked" />
+  </Grid>
+</Window>

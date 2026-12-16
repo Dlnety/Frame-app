@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Kadr</AssemblyName>
+    <RootNamespace>Kadr</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/Kadr.ico</ApplicationIcon>
+    <Version>1.2.3</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Kadr.Core/Kadr.Core.csproj" Condition="'$(RuntimeIdentifier)' != 'osx-x64'" />
+    <ProjectReference Include="../Kadr.Portable/Kadr.Portable.csproj" Condition="'$(RuntimeIdentifier)' == 'osx-x64'" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <AvaloniaResource Include="Assets/Kadr.ico" />
+  </ItemGroup>
+</Project>
